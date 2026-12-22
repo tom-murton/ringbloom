@@ -38,7 +38,7 @@ Use `Tools/certify-flower-show.sh` when changing authored campaign content or ba
 inspect its generated report rather than treating a build as a certification.
 
 For requested physical testing:
-`/Users/tommurton/GitHub/Build-an-app/scripts/test-on-iphone.sh Ringbloom.xcodeproj Ringbloom`.
+`<build-an-app checkout>/scripts/test-on-iphone.sh Ringbloom.xcodeproj Ringbloom`.
 Report executed tests, skipped checks and the limits of automated gameplay evidence.
 For changes to progression, saves or access, verify existing-player and purchase/restore
 paths. Show the changed interaction; human enjoyment remains unverified until someone plays.
