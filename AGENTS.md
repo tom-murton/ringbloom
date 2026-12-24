@@ -43,6 +43,11 @@ Report executed tests, skipped checks and the limits of automated gameplay evide
 For changes to progression, saves or access, verify existing-player and purchase/restore
 paths. Show the changed interaction; human enjoyment remains unverified until someone plays.
 
+For launch-affecting changes and before release, install a development- or ad hoc-signed Release build on the
+iPhone SE test device and run `~/GitHub/build-an-app/scripts/benchmark-launch.sh com.tommurton.ringbloom`.
+Compare with a matching Release baseline under the same conditions and record the result.
+See `~/GitHub/build-an-app/docs/launch-performance.md` for the procedure.
+
 ## Working agreements
 
 Use a task branch; reuse an existing branch/worktree only for the same task. Preserve
