@@ -229,8 +229,10 @@ final class AppsFlyerAttribution: PurchaseAttributionTracking {
         AppsFlyerLib.shared().handleLaunchOptions(launchOptions)
         AppsFlyerLib.shared().registerSessionReadyListener {
             AppsFlyerLib.shared().start()
+            ProductionPaths.ran("appsflyer-session")
         }
         purchaseReporter.flush()
+        ProductionPaths.ran("appsflyer-setup")
     }
 
     func trackVerifiedNewPurchase(_ transaction: FlowerShowPurchaseTransaction) {
