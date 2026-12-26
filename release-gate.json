@@ -1,0 +1,26 @@
+{
+  "bundle_id": "com.tommurton.ringbloom",
+  "project": "Ringbloom.xcodeproj",
+  "scheme": "Ringbloom",
+  "expect": [
+    "appsflyer-setup",
+    "appsflyer-session",
+    "posthog-setup"
+  ],
+  "build_settings": {
+    "APPSFLYER_APP_ID": "1234567890",
+    "APPSFLYER_DEV_KEY": "releasegatedummy000000",
+    "POSTHOG_PROJECT_TOKEN": "phc_releasegate_dummy",
+    "POSTHOG_HOST": "https://releasegate.invalid"
+  },
+  "secret_files": [
+    "Configuration/AppsFlyer.local.xcconfig"
+  ],
+  "reviewed": {
+    "Ringbloom/Sources/FlowerShowAccess.swift": "Legacy paid-owner access from a production AppTransaction: local logic with no SDK or network call. Forcing it would replace the normal free launch.",
+    "Ringbloom/Sources/FlowerShowStore.swift": "AppTransaction and StoreKit entitlements are read the same way in every build; the environment is only mapped to a local value.",
+    "Ringbloom/Sources/GameEngine.swift": "case .production is the launch mode (no test arguments), not the App Store environment.",
+    "Ringbloom/Sources/GameModel.swift": "case .production is the launch mode (no test arguments), not the App Store environment.",
+    "Ringbloom/Sources/RingbloomApp.swift": "case .production is the normal StoreKit client, used by every Release build."
+  }
+}

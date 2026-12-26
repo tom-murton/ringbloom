@@ -48,6 +48,9 @@ iPhone SE test device and run `~/GitHub/build-an-app/scripts/benchmark-launch.sh
 Compare with a matching Release baseline under the same conditions and record the result.
 See `~/GitHub/build-an-app/docs/launch-performance.md` for the procedure.
 
+Releases go through `release-gate check / archive / upload / submit`
+(see `~/GitHub/build-an-app/docs/release-gate.md`).
+
 ## Working agreements
 
 Use a task branch; reuse an existing branch/worktree only for the same task. Preserve

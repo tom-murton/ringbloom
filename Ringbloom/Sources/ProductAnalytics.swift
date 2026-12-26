@@ -307,6 +307,7 @@ final class ProductAnalytics: ObservableObject, PurchaseBoundaryAnalyticsTrackin
         let buffered = pendingEvents
         pendingEvents.removeAll()
         for (event, properties) in buffered { capture(event, properties: properties) }
+        ProductionPaths.ran("posthog-setup")
     }
 
     static func sdkConfiguration(projectToken: String, host: String, context: AnalyticsSDKContext) -> PostHogConfig {
@@ -445,6 +446,9 @@ final class ProductAnalytics: ObservableObject, PurchaseBoundaryAnalyticsTrackin
     }
 
     private static func verifiedStoreKitEnvironment() async -> AnalyticsDistributionEnvironment? {
+        #if FORCE_PRODUCTION_PATHS
+        return .production
+        #else
         guard let result = try? await AppTransaction.shared else { return nil }
         guard case let .verified(transaction) = result else { return nil }
         switch transaction.environment {
@@ -453,6 +457,7 @@ final class ProductAnalytics: ObservableObject, PurchaseBoundaryAnalyticsTrackin
         case .xcode: return .xcode
         default: return .unknown
         }
+        #endif
     }
 
     private static func configuredString(for key: String, in bundle: Bundle) -> String? {
